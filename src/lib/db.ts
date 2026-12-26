@@ -44,6 +44,7 @@ export function getDb(): DatabaseSync {
   if (dbInstance) return dbInstance;
   const dbPath = resolveDbPath();
   dbInstance = new DatabaseSync(dbPath);
+  dbInstance.exec("PRAGMA busy_timeout = 5000;");
   dbInstance.exec("PRAGMA journal_mode = WAL;");
   dbInstance.exec("PRAGMA foreign_keys = ON;");
   initSchema(dbInstance);
